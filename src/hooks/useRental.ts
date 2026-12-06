@@ -9,8 +9,7 @@ import {
   ITenantDocumentFilters,
   ICreateTenantDocumentData,
   IUpdateTenantDocumentData,
-  ITenantDetail,
-  ITenantDetailListResponse
+  ITenantDetail
 } from '@/types/rental.type';
 
 // ===== HOOKS POUR LES LOCATAIRES =====
@@ -323,55 +322,45 @@ export const useTenantDocumentsByTenant = (tenantId: string | undefined, filters
 /**
  * Hook pour récupérer le profil locataire de l'utilisateur connecté
  */
-export const useMyTenantProfile = (page?: number) => {
+export const useMyTenantProfile = () => {
   const [profile, setProfile] = useState<ITenantDetail | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-  const [pagination, setPagination] = useState<{
-    count: number;
-    next: string | null;
-    previous: string | null;
-  }>({ count: 0, next: null, previous: null });
 
-  const fetchMyProfile = useCallback(async (pageNumber?: number) => {
+  const fetchMyProfile = useCallback(async () => {
     try {
       setLoading(true);
       setError(null);
-      const response: ITenantDetailListResponse = await RentalService.getMyTenantProfile(pageNumber);
-      
-      // Comme c'est le profil de l'utilisateur connecté, on prend le premier résultat
-      if (response.results && response.results.length > 0) {
-        setProfile(response.results[0]);
+      const response = await RentalService.getMyTenantProfile();
+
+      if (response && 'results' in response && Array.isArray(response.results)) {
+        setProfile(response.results.length > 0 ? response.results[0] : null);
+      } else if (response && 'id' in response) {
+        setProfile(response as ITenantDetail);
       } else {
         setProfile(null);
       }
-      
-      setPagination({
-        count: response.count,
-        next: response.next,
-        previous: response.previous
-      });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Une erreur est survenue');
       console.error('Erreur lors de la récupération du profil locataire:', err);
+      setProfile(null);
     } finally {
       setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    fetchMyProfile(page);
-  }, [fetchMyProfile, page]);
+    fetchMyProfile();
+  }, [fetchMyProfile]);
 
   const refetch = useCallback(() => {
-    fetchMyProfile(page);
-  }, [fetchMyProfile, page]);
+    fetchMyProfile();
+  }, [fetchMyProfile]);
 
   return {
     profile,
     loading,
     error,
-    pagination,
     refetch
   };
 };

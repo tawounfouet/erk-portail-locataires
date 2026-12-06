@@ -8,6 +8,7 @@ import {
   ITenantDocumentFilters,
   ICreateTenantDocumentData,
   IUpdateTenantDocumentData,
+  ITenantDetail,
   ITenantDetailListResponse
 } from '@/types/rental.type';
 import { ERK_API_URL } from '@/static/dev.static';
@@ -383,19 +384,10 @@ export default class RentalService
 
     /**
      * Récupère le profil locataire de l'utilisateur connecté
-     * @param page - Numéro de page pour la pagination
-     * @returns Promise<TenantDetailListResponse> - Profil détaillé du locataire
+     * @returns Promise<ITenantDetail | ITenantDetailListResponse> - Profil détaillé du locataire
      */
-    static async getMyTenantProfile(page?: number): Promise<ITenantDetailListResponse>
+    static async getMyTenantProfile(): Promise<ITenantDetail | ITenantDetailListResponse>
     {
-        const params = new URLSearchParams();
-        if (page !== undefined && page !== null) {
-            params.append('page', page.toString());
-        }
-
-        const queryString = params.toString();
-        const url = queryString ? `${this.TENANTS_MY_PROFILE_URL}?${queryString}` : this.TENANTS_MY_PROFILE_URL;
-
-        return this.request<ITenantDetailListResponse>(url);
+        return this.request<ITenantDetail | ITenantDetailListResponse>(this.TENANTS_MY_PROFILE_URL);
     }
 }
