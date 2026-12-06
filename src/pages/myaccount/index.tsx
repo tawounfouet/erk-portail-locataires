@@ -12,7 +12,7 @@ import AuthService from '@/services/auth';
 
 export default function MyAccountPage()
 {
-    let { user } = useAuth();
+    const { user } = useAuth();
 
     const [isEditing, setIsEditing] = useState(false);
     const [editData, setEditData] = useState({...user});

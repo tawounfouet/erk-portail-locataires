@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Bug, Send, Share2, Camera, Plus, Trash2, AlertTriangle } from 'lucide-react';
+import { Bug, Send, Share2, Plus, Trash2, AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';

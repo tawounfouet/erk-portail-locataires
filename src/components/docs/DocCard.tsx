@@ -17,7 +17,6 @@ export default function DocumentCard({ document }: IDocumentCardProps)
       <div className="flex-1">
         <h3 className="font-semibold">{document.title}</h3>
         <div className="flex items-center gap-2 mb-1">
-          <span className="text-sm text-slate-400">Effectif depuis :</span>
           <span className="text-sm text-slate-300">{document.effective}</span>
         </div>
 

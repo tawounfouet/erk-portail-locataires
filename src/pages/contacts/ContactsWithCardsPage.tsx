@@ -6,7 +6,6 @@ import { getIconComponent, WhatsappIcon } from "@/lib/icons";
 import ShareService from "@/services/share";
 import { IContact } from "@/types/contacts.type";
 import { Phone } from "lucide-react";
-import { useState } from "react";
 
 // Contact Card Component
 const ContactCard = ({ contact, color }: { contact: IContact, color: string }) => {
@@ -77,7 +76,6 @@ const ContactSection = ({ title, contacts, color }: IContactSectionProps) => {
 
 // Main Component
 export default function UrgentContacts() {
-  const [searchTerm, setSearchTerm] = useState('');
   
 
   // Filter contacts based on search
