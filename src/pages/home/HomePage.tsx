@@ -3,7 +3,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { getIconComponent } from "@/lib/icons";
 import { formatERKEmailToDisplay } from "@/lib/user";
 import { ERKModulesArray as AppModules } from "@/static/modules.static";
-import { CheckCircle2, Clock, Home } from "lucide-react";
+import { Clock, Home } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -15,7 +15,7 @@ interface INotificationCardProps {
   created_at?: string;
 }
 
-function NotificationCard({ title, description, actionUrl }: INotificationCardProps) {
+function NotificationCard({ title, description }: INotificationCardProps) {
   return (
     <div className="bg-gradient-to-r from-primary/20 to-primary/5 border border-primary/20 rounded-3xl p-6 relative overflow-hidden group cursor-pointer hover:border-primary/40 transition-colors">
       <div className="absolute top-0 right-0 w-24 h-24 bg-primary/20 rounded-full blur-2xl -mr-8 -mt-8" />
@@ -171,7 +171,7 @@ export function NotificationList() {
 
           let transform = '';
           let opacity = 1;
-          let zIndex = 10 - position;
+          const zIndex = 10 - position;
           let blur = 0;
 
           if (position === 0) {
