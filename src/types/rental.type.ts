@@ -89,7 +89,15 @@ export interface IUpdateTenantDocumentData {
 export interface IManagedUnitList {
   id: string;
   identifier: string;
-  // Ajoutez d'autres champs selon vos besoins
+  name?: string;
+  full_name?: string;
+  floor?: string;
+  floor_code?: string;
+  building_name?: string;
+  unit_type?: string;
+  unit_type_name?: string;
+  unit_type_code?: string;
+  is_rentable?: boolean;
 }
 
 export interface IRentalUnitInfo {

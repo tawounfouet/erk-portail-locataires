@@ -533,6 +533,7 @@ export const useUnits = (filters?: {
   floor?: string;
   floor__building?: string;
   unit_type?: string;
+  unit_type__is_rentable?: boolean;
   current_status?: TUnitStatus;
   is_active?: boolean;
   search?: string;
@@ -584,6 +585,10 @@ export const useUnits = (filters?: {
         if (filters?.autoFetch !== false) 
         {
             fetchUnits(1);
+        }
+        else
+        {
+            setUnits(new Map());
         }
     }, [filters, fetchUnits]);
 

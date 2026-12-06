@@ -51,6 +51,8 @@ export interface IUnit {
     floor_code?: string;
     unit_type: string;
     unit_type_name?: string;
+    unit_type_code?: string;
+    is_rentable?: boolean;
     parent?: string;
     identifier: string;
     name?: string;

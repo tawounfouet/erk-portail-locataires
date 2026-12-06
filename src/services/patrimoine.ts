@@ -179,6 +179,7 @@ export default class PatrimoineService {
         floor?: string;
         floor__building?: string;
         unit_type?: string;
+        unit_type__is_rentable?: boolean;
         parent?: string;
         current_status?: TUnitStatus;
         current_occupant?: string;
@@ -193,6 +194,9 @@ export default class PatrimoineService {
         if (filters?.floor) params.append('floor', filters.floor);
         if (filters?.floor__building) params.append('floor__building', filters.floor__building);
         if (filters?.unit_type) params.append('unit_type', filters.unit_type);
+        if (filters?.unit_type__is_rentable !== undefined) {
+            params.append('unit_type__is_rentable', filters.unit_type__is_rentable.toString());
+        }
         if (filters?.parent) params.append('parent', filters.parent);
         if (filters?.current_status) params.append('current_status', filters.current_status);
         if (filters?.current_occupant) params.append('current_occupant', filters.current_occupant);
@@ -213,8 +217,17 @@ export default class PatrimoineService {
      * @param floorId - Floor UUID
      * @returns List of units on the floor
      */
-    static async getUnitsByFloor(floorId: string): Promise<IPaginatedResponse<IUnit>> {
-        return this.getUnits({ floor: floorId, is_active: true });
+    static async getUnitsByFloor(
+        floorId: string,
+        options?: { unit_type__is_rentable?: boolean }
+    ): Promise<IPaginatedResponse<IUnit>> {
+        return this.getUnits({
+            floor: floorId,
+            is_active: true,
+            ...(options?.unit_type__is_rentable !== undefined && {
+                unit_type__is_rentable: options.unit_type__is_rentable,
+            }),
+        });
     }
 
     /**

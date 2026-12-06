@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 export default function DocsPage()
 {
     const { profile } = useMyTenantProfile();
-    const [documents, setDocuments] = useState<ITenantDocument>();
+    const [documents, setDocuments] = useState<ITenantDocument[]>([]);
 
 
     useEffect(() => {
